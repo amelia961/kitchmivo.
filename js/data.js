@@ -744,6 +744,7 @@ function isWishlisted(productId) {
     return (db.wishlist || []).includes(Number(productId));
 }
 
+
 function toggleWishlist(productId) {
     const id = Number(productId);
 
@@ -752,6 +753,11 @@ function toggleWishlist(productId) {
     );
 
     if (!exists) return false;
+
+    // Initialize wishlist if missing
+    if (!Array.isArray(db.wishlist)) {
+        db.wishlist = [];
+    }
 
     if (isWishlisted(id)) {
         db.wishlist = db.wishlist.filter(
