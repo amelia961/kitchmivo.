@@ -1,0 +1,211 @@
+/* Kitchmivo global styles (Tailwind utilities are loaded from CDN; theme colors in js/tailwind-config.js) */
+body { background-color: #FAF7F2; color: #f0efee; font-family: 'Inter', sans-serif; }
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #E8D6C0; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #B85C38; border-radius: 3px; }
+
+/* Article body typography (replaces missing Tailwind "prose" plugin) */
+.prose h2 { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 .5rem; }
+.prose h3 { font-size: 1.2rem; font-weight: 600; margin: 1.25rem 0 .5rem; }
+.prose p { margin-bottom: 1rem; }
+.prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+.prose a { color: #B85C38; text-decoration: underline; }
+
+/* ==========================================
+   KITCHMIVO - ELEGANT & CUTE ANIMATIONS
+   ========================================== */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Global transitions */
+a,
+button,
+input,
+select,
+textarea {
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Hero entrance */
+.km-hero-animation {
+    animation: kmFadeUp 0.85s ease both;
+}
+
+.km-hero-animation-delay {
+    animation: kmFadeUp 0.85s ease 0.15s both;
+}
+
+/* General fade-up animation */
+@keyframes kmFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll reveal */
+.km-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.km-reveal.km-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Product cards */
+.product-card,
+[class*="product-card"],
+.post-card,
+.category-card,
+[class*="category-card"] {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.product-card:hover,
+[class*="product-card"]:hover,
+.post-card:hover,
+.category-card:hover,
+[class*="category-card"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(59, 41, 35, 0.10);
+}
+
+/* Product image hover */
+.product-card img,
+[class*="product-card"] img,
+.post-card img {
+    transition: transform 0.45s ease;
+}
+
+.product-card:hover img,
+[class*="product-card"]:hover img,
+.post-card:hover img {
+    transform: scale(1.035);
+}
+
+/* Buttons */
+button,
+.btn,
+[class*="btn-"] {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+button:hover,
+.btn:hover,
+[class*="btn-"]:hover {
+    transform: translateY(-2px);
+}
+
+button:active,
+.btn:active,
+[class*="btn-"]:active {
+    transform: scale(0.97);
+}
+
+/* Navigation underline */
+nav a {
+    position: relative;
+    text-decoration: none;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #B85C38;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Form focus */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #B85C38;
+    box-shadow: 0 0 0 3px rgba(184, 92, 56, 0.12);
+}
+
+/* Images */
+img {
+    transition: opacity 0.3s ease;
+}
+
+/* Soft modal entrance */
+.km-modal-animation {
+    animation: kmModalIn 0.3s ease both;
+}
+
+@keyframes kmModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Back-to-top button */
+#back-to-top,
+.back-to-top {
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+#back-to-top:hover,
+.back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .km-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

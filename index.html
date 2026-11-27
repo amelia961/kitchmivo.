@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kitchmivo | Smart Gadgets &amp; Reviews</title>
+
+    <meta name="description" content="Discover useful home and kitchen gadgets with honest reviews, buying guides and practical recommendations from Kitchmivo.">
+    <link rel="canonical" href="https://kitchmivo.blog/">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kitchmivo">
+    <meta property="og:title" content="Kitchmivo | Smart Gadgets &amp; Reviews">
+    <meta property="og:description" content="Honest reviews and buying guides for smart home and kitchen gadgets.">
+    <meta property="og:url" content="https://kitchmivo.blog/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Kitchmivo",
+        "url": "https://kitchmivo.blog/",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://kitchmivo.blog/#search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="tailwind_config.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-[#B85C38] selection:text-white">
+
+    <!-- ================================
+         TOP ANNOUNCEMENT BAR
+    ================================= -->
+
+    <header class="bg-[#3B2923] text-[#FAF7F2] text-xs py-2 px-4 sticky top-0 z-50 shadow-md">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+            <div class="flex items-center space-x-2">
+                <span class="bg-[#B85C38] text-white px-2 py-0.5 rounded font-semibold text-[10px]">
+                    NEW
+                </span>
+
+                <span>
+                    Discover 2026's Top Rated Smart Kitchen Gadgets &amp; Automated Cleaners.
+                </span>
+            </div>
+
+            <div class="flex items-center space-x-4">
+
+                <span class="hidden sm:inline">Follow Us:</span>
+
+                <div class="flex space-x-3">
+                    <a href="https://www.pinterest.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Pinterest"
+                       class="hover:text-[#E8D6C0] transition">
+
+                        <i class="fab fa-pinterest"></i>
+
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ================================
+         MAIN NAVIGATION
+    ================================= -->
+
+    <nav class="bg-[#FAF7F2] border-b border-[#E8D6C0] sticky top-[33px] z-40 transition-all shadow-sm"
+         aria-label="Main navigation">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex justify-between items-center h-20">
+
+                <!-- LOGO -->
+
+                <a href="#home"
+                   data-route="home"
+                   class="flex items-center space-x-3 group">
+
+                    <div class="w-12 h-12 rounded-full bg-[#E8D6C0] flex items-center justify-center border-2 border-[#3B2923] group-hover:scale-105 transition">
+
+                        <i class="fas fa-home text-[#3B2923] text-xl"></i>
+
+                    </div>
+
+                    <div>
+                        <span class="text-2xl font-bold tracking-tight text-[#3B2923] block leading-none">
+                            Kitchmivo
+                        </span>
+
+                        <span class="text-[11px] font-medium tracking-widest text-[#B85C38] uppercase">
+                            Beautiful Kitchen Gadgets &amp; Smart Home Essentials
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <!-- DESKTOP NAVIGATION -->
+
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium text-[#3B2923]">
+
+                    <a href="#home"
+                       data-route="home"
+                       class="hover:text-[#B85C38] transition py-2 border-b-2 border-transparent hover:border-[#B85C38]">
+                        Home
+                    </a>
+
+
+                    <!-- CATEGORY DROPDOWN -->
+
+                    <div class="relative group py-2">
+
+                        <button class="flex items-center space-x-1 hover:text-[#B85C38] transition focus:outline-none">
+
+                            <span>Categories</span>
+
+                            <i class="fas fa-chevron-down text-xs"></i>
+
+                        </button>
+
+                        <div class="absolute left-0 mt-2 w-56 bg-[#FAF7F2] border border-[#E8D6C0] rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 py-2">
+
+                            <a href="#category" data-route="category" data-param="kitchen"
+                               class="block px-4 py-2 hover:bg-[#E8D6C0]/50 text-[#3B2923] text-sm">
+                                <i class="fas fa-utensils mr-2 text-[#B85C38]"></i>
+                                Kitchen Gadgets
+                            </a>
+
+                            <a href="#category" data-route="category" data-param="home"
+                               class="block px-4 py-2 hover:bg-[#E8D6C0]/50 text-[#3B2923] text-sm">
+                                <i class="fas fa-couch mr-2 text-[#B85C38]"></i>
+                                Home Gadgets
+                            </a>
+
+                            <a href="#category" data-route="category" data-param="smarthome"
+                               class="block px-4 py-2 hover:bg-[#E8D6C0]/50 text-[#3B2923] text-sm">
+                                <i class="fas fa-robot mr-2 text-[#B85C38]"></i>
+                                Smart Home
+                            </a>
+
+                            <a href="#category" data-route="category" data-param="cleaning"
+                               class="block px-4 py-2 hover:bg-[#E8D6C0]/50 text-[#3B2923] text-sm">
+                                <i class="fas fa-broom mr-2 text-[#B85C38]"></i>
+                                Cleaning Gadgets
+                            </a>
+
+                            <a href="#category" data-route="category" data-param="cooking"
+                               class="block px-4 py-2 hover:bg-[#E8D6C0]/50 text-[#3B2923] text-sm">
+                                <i class="fas fa-fire-burner mr-2 text-[#B85C38]"></i>
+                                Cooking Tools
+                            </a>
+
+                            <a href="#category" data-route="category" data-param="storage"
+                               class="block px-4 py-2 hover:bg-[#E8D6C0]/50 text-[#3B2923] text-sm">
+                                <i class="fas fa-box-archive mr-2 text-[#B85C38]"></i>
+                                Storage &amp; Organization
+                            </a>
+
+                        </div>
+                    </div>
+
+
+                    <a href="#reviews" data-route="reviews"
+                       class="hover:text-[#B85C38] transition py-2 border-b-2 border-transparent hover:border-[#B85C38]">
+                        Product Reviews
+                    </a>
+<a href="#wishlist"
+   data-route="wishlist"
+   class="hover:text-[#B85C38] transition py-2 border-b-2 border-transparent hover:border-[#B85C38] flex items-center gap-2">
+
+    <i class="fas fa-heart text-[#B85C38]"></i>
+    Wishlist
+    <span id="wishlist-count"
+          class="text-xs bg-[#E8D6C0] px-2 py-0.5 rounded-full">
+        0
+    </span>
+</a>
+                    <a href="#blog" data-route="blog"
+                       class="hover:text-[#B85C38] transition py-2 border-b-2 border-transparent hover:border-[#B85C38]">
+                        Blog &amp; Guides
+                    </a>
+
+                    <a href="#about" data-route="about"
+                       class="hover:text-[#B85C38] transition py-2 border-b-2 border-transparent hover:border-[#B85C38]">
+                        About Us
+                    </a>
+
+                    <a href="#contact" data-route="contact"
+                       class="hover:text-[#B85C38] transition py-2 border-b-2 border-transparent hover:border-[#B85C38]">
+                        Contact Us
+                    </a>
+
+                </div>
+
+
+                <!-- NAVIGATION BUTTONS -->
+
+                <div class="flex items-center space-x-3">
+
+                    <button id="btn-search"
+                            aria-label="Search gadgets"
+                            title="Search Gadgets"
+                            class="w-10 h-10 rounded-full bg-[#E8D6C0]/60 hover:bg-[#E8D6C0] text-[#3B2923] flex items-center justify-center transition shadow-sm">
+
+                        <i class="fas fa-search"></i>
+
+                    </button>
+
+                    <a href="#category"
+                       data-route="category"
+                       data-param="all"
+                       class="hidden sm:inline-flex items-center justify-center bg-[#B85C38] hover:bg-[#9A4C2D] text-white font-medium px-5 py-2.5 rounded-full text-sm transition shadow-md">
+
+                        Explore Gadgets
+
+                    </a>
+
+                    <button id="btn-mobile-menu"
+                            aria-label="Open menu"
+                            class="lg:hidden w-10 h-10 rounded-lg bg-[#E8D6C0] text-[#3B2923] flex items-center justify-center">
+
+                        <i class="fas fa-bars text-lg"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div id="mobile-menu"
+             class="hidden lg:hidden bg-[#FAF7F2] border-b border-[#E8D6C0] px-6 py-4 space-y-3">
+
+            <a href="#home" data-route="home"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                Home
+            </a>
+
+            <a href="#category" data-route="category" data-param="kitchen"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                Kitchen Gadgets
+            </a>
+
+            <a href="#category" data-route="category" data-param="home"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                Home Gadgets
+            </a>
+
+            <a href="#category" data-route="category" data-param="smarthome"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                Smart Home
+            </a>
+
+            <a href="#reviews" data-route="reviews"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                Product Reviews
+            </a>
+<a href="#wishlist"
+   data-route="wishlist"
+   class="block font-medium py-1 hover:text-[#B85C38]">
+
+    <i class="fas fa-heart text-[#B85C38] mr-2"></i>
+    Wishlist
+    <span id="wishlist-count-mobile"
+          class="ml-1 text-xs bg-[#E8D6C0] px-2 py-0.5 rounded-full">
+        0
+    </span>
+</a>
+            <a href="#blog" data-route="blog"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                Blog &amp; Guides
+            </a>
+
+            <a href="#about" data-route="about"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                About Us
+            </a>
+
+            <a href="#contact" data-route="contact"
+               class="block font-medium py-1 hover:text-[#B85C38]">
+                Contact Us
+            </a>
+
+            <div class="pt-2 border-t border-[#E8D6C0]">
+
+                <button id="btn-admin-mobile"
+                        class="w-full text-center bg-[#3B2923] text-white py-2 rounded-lg text-sm font-medium">
+
+                    Admin Dashboard Login (Press Shift)
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================================
+         SEARCH MODAL
+    ================================= -->
+
+    <div id="search-modal"
+         class="fixed inset-0 bg-black/60 z-50 hidden flex items-start justify-center pt-20 px-4 backdrop-blur-sm">
+
+        <div class="bg-[#FAF7F2] w-full max-w-2xl rounded-2xl shadow-2xl p-6 border border-[#E8D6C0] relative">
+
+            <button id="btn-search-close"
+                    aria-label="Close search"
+                    class="absolute top-4 right-4 text-[#3B2923] hover:text-[#B85C38] text-xl font-bold">
+
+                ×
+
+            </button>
+
+            <h3 class="text-xl font-bold text-[#3B2923] mb-4">
+
+                <i class="fas fa-search text-[#B85C38] mr-2"></i>
+
+                Search Kitchmivo Gadgets &amp; Reviews
+
+            </h3>
+
+            <div class="relative">
+
+                <input type="text"
+                       id="live-search-input"
+                       placeholder="Type to search kitchen tools, air fryers, thermometers, cleaning gadgets..."
+                       class="w-full bg-[#E8D6C0]/30 border border-[#E8D6C0] rounded-xl px-4 py-3 pl-12 text-[#3B2923] focus:outline-none focus:border-[#B85C38]">
+
+                <i class="fas fa-search absolute left-4 top-4 text-[#3B2923]/50"></i>
+
+            </div>
+
+            <div id="search-results-container"
+                 class="mt-4 max-h-80 overflow-y-auto custom-scrollbar space-y-2">
+
+                <p class="text-sm text-[#3B2923]/60 text-center py-6">
+
+                    Start typing to find verified home &amp; kitchen recommendations.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================
+         MAIN APPLICATION VIEW
+    ================================= -->
+
+    <main id="app-view" class="flex-grow">
+
+        <noscript>
+            <p class="p-10 text-center">
+                Kitchmivo needs JavaScript enabled to display products and articles.
+            </p>
+        </noscript>
+
+    </main>
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer class="bg-[#3B2923] text-[#FAF7F2] pt-16 pb-12 mt-20 border-t border-[#E8D6C0]/20">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- FOOTER GRID -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+
+
+                <!-- BRAND / SOCIAL SECTION -->
+
+                <div class="lg:col-span-2 space-y-4">
+
+                    <a href="#home"
+                       data-route="home"
+                       class="inline-block text-2xl font-bold tracking-tight text-[#FAF7F2]">
+
+                        Kitchmivo
+
+                    </a>
+
+                    <p class="text-sm leading-7 text-[#FAF7F2]/70 max-w-sm">
+
+                        Discover useful kitchen gadgets and smart home essentials with practical product reviews, helpful buying guides and carefully selected recommendations.
+
+                    </p>
+
+                    <div class="flex items-center gap-3 pt-2">
+
+                        <a href="https://www.pinterest.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Join Us on Pinterest"
+                           class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#B85C38] flex items-center justify-center transition">
+
+                            <i class="fab fa-pinterest text-sm"></i>
+
+                        </a>
+
+                        <a href="https://www.pinterest.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#FAF7F2]/80 hover:text-white transition">
+
+                            Join Us on Pinterest
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+
+                <div class="space-y-3">
+
+                    <h4 class="text-base font-semibold text-[#E8D6C0]">
+
+                        Quick Links
+
+                    </h4>
+
+                    <ul class="space-y-2 text-sm text-[#FAF7F2]/80">
+
+                        <li>
+                            <a href="#home" data-route="home"
+                               class="hover:text-white transition">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#category" data-route="category" data-param="kitchen"
+                               class="hover:text-white transition">
+                                Kitchen Gadgets
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#category" data-route="category" data-param="home"
+                               class="hover:text-white transition">
+                                Home Gadgets
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#blog" data-route="blog"
+                               class="hover:text-white transition">
+                                Buying Guides
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#reviews" data-route="reviews"
+                               class="hover:text-white transition">
+                                Product Reviews
+                            </a>
+                            
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- USEFUL PAGES -->
+
+                <div class="space-y-3">
+
+                    <h4 class="text-base font-semibold text-[#E8D6C0]">
+
+                        Useful Pages
+
+                    </h4>
+
+                    <ul class="space-y-2 text-sm text-[#FAF7F2]/80">
+
+                        <li>
+                            <a href="#about" data-route="about"
+                               class="hover:text-white transition">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#contact" data-route="contact"
+                               class="hover:text-white transition">
+                                Contact Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#legal" data-route="legal" data-param="privacy"
+                               class="hover:text-white transition">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#legal" data-route="legal" data-param="disclaimer"
+                               class="hover:text-white transition">
+                                Affiliate Disclosure
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#legal" data-route="legal" data-param="terms"
+                               class="hover:text-white transition">
+                                Terms &amp; Conditions
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="space-y-3">
+
+                    <h4 class="text-base font-semibold text-[#E8D6C0]">
+
+                        Contact Information
+
+                    </h4>
+
+                    <div class="space-y-2 text-xs text-[#FAF7F2]/70">
+
+                        <p>
+                            <i class="fas fa-envelope mr-1 text-[#E8D6C0]"></i>
+                            <a href="mailto:hamamahzia3@gmail.com">
+    hamamahzia3@gmail.com
+</a>
+                        </p>
+
+                        <p>
+                            <i class="fas fa-map-marker-alt mr-1 text-[#E8D6C0]"></i>
+                            Global Editorial Office
+                        </p>
+
+                        <p class="pt-2 text-[11px] text-[#FAF7F2]/60">
+
+                            Admin access is fully secured via keyboard shortcut.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM BAR -->
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-[#FAF7F2]/60">
+
+                <p>
+                    © 2026 Kitchmivo. All rights reserved.
+                </p>
+
+                <p class="mt-2 md:mt-0">
+                    Smart • Useful • Modern • Reliable
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================================
+         JAVASCRIPT FILES
+         Keep this loading order.
+    ================================= -->
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="admin-login-modal"
+     class="hidden fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
+
+    <div class="bg-[#FAF7F2] w-full max-w-md rounded-2xl p-8 shadow-2xl relative">
+
+        <button id="btn-admin-close"
+                type="button"
+                class="absolute top-4 right-4 text-[#3B2923] text-xl"
+                aria-label="Close login">
+            &times;
+        </button>
+
+        <h2 class="text-2xl font-bold text-[#3B2923] mb-2">
+            Admin Login
+        </h2>
+
+        <p class="text-sm text-[#3B2923]/70 mb-6">
+            Sign in to manage your Kitchmivo website.
+        </p>
+
+        <form id="admin-login-form" class="space-y-4">
+
+            <div>
+                <label for="admin-user"
+                       class="block text-sm font-semibold text-[#3B2923] mb-2">
+                    Username
+                </label>
+
+                <input type="text"
+                       id="admin-user"
+                       required
+                       autocomplete="username"
+                      class="w-full border border-[#E8D6C0] rounded-lg p-3 outline-none focus:border-[#B85C38] text-black">
+            </div>
+
+            <div>
+                <label for="admin-pass"
+                       class="w-full border border-[#E8D6C0] rounded-lg p-3 outline-none focus:border-[#B85C38] text-black"
+                    Password
+                </label>
+
+                <input type="password"
+                       id="admin-pass"
+                       required
+                       autocomplete="current-password"
+                       class="w-full border border-[#E8D6C0] rounded-lg p-3 outline-none focus:border-[#B85C38]">
+            </div>
+
+            <p id="login-error"
+               class="hidden text-sm text-red-600">
+            </p>
+
+            <button type="submit"
+                    class="w-full bg-[#3B2923] text-white py-3 rounded-lg font-semibold hover:bg-[#B85C38] transition">
+                Login to Dashboard
+            </button>
+
+        </form>
+
+    </div>
+</div>
+<!-- END ADMIN LOGIN MODAL -->
+
+<script src="js/data.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
