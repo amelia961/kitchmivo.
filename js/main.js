@@ -55,6 +55,59 @@ if (titles[v]) return setMeta(`${titles[v]} | Kitchmivo`, DEFAULT_DESC);
     setMeta(`${SITE_NAME} | Smart Gadgets & Reviews`, DEFAULT_DESC);
 }
 
+/* ---- Dynamic Article Schema ---- */
+
+function updateArticleSchema() {
+    const existing = document.getElementById('article-schema');
+
+    if (existing) {
+        existing.remove();
+    }
+
+    if (db.currentView !== 'article') return;
+
+    const post = db.posts.find(p => p.id == db.currentParam);
+
+    if (!post) return;
+
+    const schema = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.metaDescription || post.excerpt || DEFAULT_DESC,
+        "author": {
+            "@type": "Organization",
+            "name": "Kitchmivo"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Kitchmivo"
+        },
+        "inLanguage": "en-US"
+    };
+
+    if (post.image && post.image.trim()) {
+        schema.image = post.image;
+    }
+
+    const publishedDate = new Date(post.date);
+
+    if (!isNaN(publishedDate.getTime())) {
+        schema.datePublished = publishedDate.toISOString();
+    }
+
+    if (post.category) {
+        schema.articleSection = post.category;
+    }
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'article-schema';
+    script.textContent = JSON.stringify(schema);
+
+    document.head.appendChild(script);
+}
+
 function renderView() {
     const container = document.getElementById('app-view');
     if (db.isAdminLoggedIn && db.currentView === 'admin') {
@@ -77,10 +130,10 @@ function renderView() {
     wishlist: renderWishlistPage
 };
     container.innerHTML = (views[v] || renderHomepage)();
-    updateWishlistCount();
-    updateSEO();
+updateWishlistCount();
+updateSEO();
+updateArticleSchema();
 }
-
 /* ---- Search ---- */
 function toggleSearchModal() {
     const modal = document.getElementById('search-modal');
@@ -151,7 +204,13 @@ function handleContactSubmit(e) {
 
 function handleNewsletter(e) {
     e.preventDefault();
+
+    const email = e.target.querySelector('input[type="email"]');
+
+    if (!email || !email.value.trim()) return;
+
     showToast('Thank you for subscribing to the Kitchmivo Weekly Digest!');
+
     e.target.reset();
 }
 
