@@ -1,9 +1,15 @@
 /* Kitchmivo public page renderers. Each returns an HTML string; main.js injects it into #app-view. */
 
 const CATEGORY_NAMES = {
-    kitchen: "Kitchen Gadgets", home: "Home Gadgets", smarthome: "Smart Home Gadgets",
+    kitchen: "Kitchen Gadgets", home: "Home Gadgets", smarthome: "Smart Home",
     cleaning: "Cleaning Gadgets", cooking: "Cooking Tools", storage: "Storage & Organization"
 };
+
+function getCategoryName(category) {
+    const key = String(category || "").toLowerCase().trim();
+    return CATEGORY_NAMES[key] || "Kitchen Gadgets";
+}
+
 function getAllProducts() {
     return Array.isArray(db.products) ? db.products : [];
 }
@@ -60,7 +66,7 @@ function renderHomepage() {
         { name: "Smart Home", icon: "fa-robot", key: "smarthome" },
         { name: "Cleaning Gadgets", icon: "fa-broom", key: "cleaning" },
         { name: "Cooking Tools", icon: "fa-fire-burner", key: "cooking" },
-        { name: "Storage & Org", icon: "fa-box-archive", key: "storage" }
+        { name: "Storage & Organization", icon: "fa-box-archive", key: "storage" }
     ];
     return `
         <section class="relative bg-[#FAF7F2] py-12 lg:py-20 overflow-hidden border-b border-[#E8D6C0]/50">
@@ -125,7 +131,7 @@ function renderHomepage() {
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10">
                     <div>
                         <span class="text-xs font-semibold tracking-widest text-[#B85C38] uppercase">Top Handpicked Items</span>
-                        <h2 class="text-3xl font-bold text-[#3B2923] mt-1">Top-Rated Beautiful Modern; Kitchen & Home Essentials</h2>
+                        <h2 class="text-3xl font-bold text-[#3B2923] mt-1">Top-Rated Beautiful Modern Kitchen & Home Essentials</h2>
                     </div>
                     <button onclick="router('reviews')" class="mt-4 md:mt-0 text-[#B85C38] font-semibold hover:underline text-sm flex items-center space-x-1"><span>View All Product Reviews</span><i class="fas fa-arrow-right text-xs"></i></button>
                 </div>
@@ -274,13 +280,41 @@ function renderCategoryPage(categoryKey) {
 }
 
 /* Sorting is applied to a copy so the stored product order is never mutated */
+
+/* Sorting is applied to a copy so stored product order is never mutated */
 function sortedProducts(list) {
     const copy = list.slice();
-    if (db.sort === 'rating') copy.sort((a, b) => b.rating - a.rating);
-    else if (db.sort === 'price-low') copy.sort((a, b) => a.price - b.price);
+
+    if (db.sort === 'rating') {
+        copy.sort((a, b) =>
+            (Number(b.rating) || 0) - (Number(a.rating) || 0)
+        );
+    }
+
+    else if (db.sort === 'price-low') {
+        const getPrice = product => {
+            const raw = String(product.price ?? '').replace(/[^0-9.]/g, '');
+            const value = Number(raw);
+
+            return raw && Number.isFinite(value) && value > 0
+                ? value
+                : null;
+        };
+
+        copy.sort((a, b) => {
+            const priceA = getPrice(a);
+            const priceB = getPrice(b);
+
+            if (priceA === null && priceB === null) return 0;
+            if (priceA === null) return 1;
+            if (priceB === null) return -1;
+
+            return priceA - priceB;
+        });
+    }
+
     return copy;
 }
-
 function renderProductPage(productId) {
     const product = db.products.find(
         p => Number(p.id) === Number(productId)
@@ -310,7 +344,7 @@ function renderProductPage(productId) {
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <nav class="text-xs text-[#3B2923]/70 space-x-2" aria-label="Breadcrumb">
                     <a href="#home" onclick="router('home')" class="hover:underline">Home</a><span>/</span>
-                    <a href="#category" onclick="router('category', '${product.category}')" class="hover:underline capitalize">${product.category} Gadgets</a><span>/</span>
+                    <a href="#category" onclick="router('category', '${getProductCategory(product)}')" class="hover:underline">${getCategoryName(getProductCategory(product))}</a>
                     <span class="text-[#3B2923] font-semibold">${product.name}</span>
                 </nav>
             </div>
@@ -350,7 +384,7 @@ function renderProductPage(productId) {
                         </div>
                         <div class="space-y-3 text-xs text-[#3B2923]/80">
                             <div class="flex justify-between py-1 border-b border-[#E8D6C0]/30"><span class="font-semibold">Key Feature:</span><span class="text-right">${product.keyFeature}</span></div>
-                            <div class="flex justify-between py-1 border-b border-[#E8D6C0]/30"><span class="font-semibold">Category:</span><span class="capitalize">${product.category}</span></div>
+                            <div class="flex justify-between py-1 border-b border-[#E8D6C0]/30"><span class="font-semibold">Category:</span><span>${getCategoryName(getProductCategory(product))}</span></div>
                             <div class="flex justify-between py-1"><span class="font-semibold">Shipping:</span><span>Fast Prime Available</span></div>
                         </div>
                         <a href="${product.affiliateUrl}" target="_blank" rel="sponsored noopener" onclick="trackAffiliateClick(${product.id})" class="block w-full bg-[#B85C38] hover:bg-[#9A4C2D] text-white font-semibold py-4 rounded-xl text-center transition shadow-md text-base"><i class="fas fa-external-link-alt mr-2"></i> Check Price on Amazon</a>
