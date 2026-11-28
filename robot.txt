@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 
-Sitemap: https://Kitchmivo.blog/sitemap.xml
+Sitemap: https://kitchmivo.hamamahzia2.workers.dev/sitemap.xml
