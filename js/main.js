@@ -309,8 +309,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const [view, param] = location.hash.slice(1).split('/');
 
         if (
-            (view && view !== db.currentView) ||
-            (param || null) !== db.currentParam
+           (view && view !== db.currentView) ||
+String(param || '') !== String(db.currentParam || '')
         ) {
 
             router(
