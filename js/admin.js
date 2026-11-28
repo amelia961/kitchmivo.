@@ -8,6 +8,7 @@
 ========================================================= */
 
 let activeAdminTab = 'overview';
+let activePostEditId = null;
 let adminCharts = [];
 
 const ADMIN_TABS = [
@@ -727,7 +728,8 @@ function renderAdminTabContent() {
     const a = db.analytics;
 
     switch (activeAdminTab) {
-
+        case 'post-editor':
+            return renderPostEditor();
   /* OVERVIEW */
 
 case 'overview':
@@ -759,9 +761,7 @@ case 'overview':
         'text-[#B85C38]'
     )}
 
-</div>
-
-        </div>
+             </div>
     `;
 
 
@@ -822,10 +822,11 @@ case 'overview':
                                     <div class="flex flex-wrap gap-2">
 
                                         <button
-                                            onclick="router('article', ${p.id})"
-                                            class="bg-[#E8D6C0] text-[#3B2923] px-3 py-1.5 rounded-lg font-semibold">
-                                            View
-                                        </button>
+    onclick="adminEditPost(${Number(p.id)})"
+    class="bg-[#B85C38] text-white px-3 py-1.5 rounded-lg font-semibold">
+    <i class="fas fa-pen mr-1"></i>
+    Edit Post
+</button>
 
                                         <button
                                             onclick="togglePublish(${p.id})"
@@ -1962,7 +1963,6 @@ case 'overview':
 
                             <input
                                 type="email"
-                                value="hamamahzia3@gmail.com"
                                 class="${A_INPUT}"
                                 readonly>
 
@@ -2721,4 +2721,323 @@ function adminEditProduct(productId) {
                 showToast('Could not update product. Storage error.');
             }
         });
+}
+
+/* =====================================================
+   POST EDITING PAGE
+===================================================== */
+
+function adminEditPost(postId) {
+
+    const post = db.posts.find(
+        p => String(p.id) === String(postId)
+    );
+
+    if (!post) {
+        showToast('Post not found.');
+        return;
+    }
+
+    activePostEditId = post.id;
+    activeAdminTab = 'post-editor';
+
+    renderView();
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+
+function renderPostEditor() {
+
+    const post = db.posts.find(
+        p => String(p.id) === String(activePostEditId)
+    );
+
+    if (!post) {
+        return `
+            <div class="bg-white rounded-2xl p-8">
+                <h2 class="text-xl font-bold text-[#3B2923]">
+                    Post not found
+                </h2>
+
+                <button onclick="setAdminTab('posts')"
+                    class="${A_BTN} mt-4">
+                    Back to Posts
+                </button>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="space-y-6 max-w-5xl mx-auto">
+
+            ${adminHeader(
+                'Edit Blog Post',
+                'Edit your article content and SEO information.'
+            )}
+
+            <div class="bg-white rounded-3xl p-6 border border-[#E8D6C0] shadow-sm">
+
+                <form onsubmit="handleUpdatePost(event)"
+                    class="space-y-5">
+
+                    <div>
+                        <label class="${A_LABEL}">Article Title</label>
+
+                        <input
+                            name="title"
+                            type="text"
+                            required
+                            value="${esc(post.title || '')}"
+                            class="${A_INPUT}">
+                    </div>
+
+                    <div>
+                        <label class="${A_LABEL}">URL Slug</label>
+
+                        <input
+                            name="slug"
+                            type="text"
+                            value="${esc(post.slug || '')}"
+                            class="${A_INPUT}">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div>
+                            <label class="${A_LABEL}">Category</label>
+
+                            <select name="category" class="${A_INPUT}">
+                                ${[
+                                    'Kitchen Gadgets',
+                                    'Home Gadgets',
+                                    'Smart Home',
+                                    'Cleaning Gadgets',
+                                    'Cooking Tools',
+                                    'Storage & Organization'
+                                ].map(category => `
+                                    <option
+                                        value="${category}"
+                                        ${post.category === category ? 'selected' : ''}>
+                                        ${category}
+                                    </option>
+                                `).join('')}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="${A_LABEL}">Author</label>
+
+                            <input
+                                name="author"
+                                type="text"
+                                value="${esc(post.author || '')}"
+                                class="${A_INPUT}">
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label class="${A_LABEL}">Short Excerpt</label>
+
+                        <textarea
+                            name="excerpt"
+                            rows="3"
+                            class="${A_INPUT}">${esc(post.excerpt || '')}</textarea>
+                    </div>
+
+                    <div>
+                        <label class="${A_LABEL}">
+                            Full Article Content (HTML)
+                        </label>
+
+                        <textarea
+                            name="content"
+                            rows="22"
+                            required
+                            placeholder="<h2>Article Heading</h2><p>Your paragraph...</p>"
+                            class="${A_INPUT} font-mono text-sm">${esc(post.content || '')}</textarea>
+
+                        <p class="text-xs text-gray-500 mt-2">
+                            You can erase the existing content and write a completely new article.
+                            Use HTML headings, paragraphs and lists.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="${A_LABEL}">Featured Image URL</label>
+
+                        <input
+                            name="image"
+                            type="url"
+                            value="${esc(post.image || '')}"
+                            placeholder="Paste image URL or leave blank"
+                            class="${A_INPUT}">
+                    </div>
+
+                    <div>
+                        <label class="${A_LABEL}">Tags</label>
+
+                        <input
+                            name="tags"
+                            type="text"
+                            value="${esc(
+                                Array.isArray(post.tags)
+                                    ? post.tags.join(', ')
+                                    : ''
+                            )}"
+                            placeholder="kitchen, gadgets, cooking"
+                            class="${A_INPUT}">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div>
+                            <label class="${A_LABEL}">Focus Keyword</label>
+
+                            <input
+                                name="focusKeyword"
+                                type="text"
+                                value="${esc(post.focusKeyword || '')}"
+                                class="${A_INPUT}">
+                        </div>
+
+                        <div>
+                            <label class="${A_LABEL}">SEO Title</label>
+
+                            <input
+                                name="seoTitle"
+                                type="text"
+                                value="${esc(post.seoTitle || '')}"
+                                class="${A_INPUT}">
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label class="${A_LABEL}">Meta Description</label>
+
+                        <textarea
+                            name="metaDescription"
+                            rows="3"
+                            class="${A_INPUT}">${esc(post.metaDescription || '')}</textarea>
+                    </div>
+
+                    <div>
+                        <label class="${A_LABEL}">Publication Date</label>
+
+                        <input
+                            name="date"
+                            type="text"
+                            value="${esc(post.date || '')}"
+                            class="${A_INPUT}">
+                    </div>
+
+                    <label class="flex items-center gap-2 text-sm text-[#3B2923]">
+                        <input
+                            type="checkbox"
+                            name="published"
+                            ${post.published !== false ? 'checked' : ''}>
+                        Publish this post
+                    </label>
+
+                    <div class="flex flex-wrap gap-3 pt-4 border-t border-[#E8D6C0]">
+
+                        <button type="submit" class="${A_BTN} px-6 py-3">
+                            <i class="fas fa-save mr-2"></i>
+                            Save Changes
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="setAdminTab('posts')"
+                            class="bg-gray-200 text-gray-800 px-5 py-3 rounded-xl text-xs font-semibold">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    `;
+}
+
+
+function handleUpdatePost(event) {
+
+    event.preventDefault();
+
+    const post = db.posts.find(
+        p => String(p.id) === String(activePostEditId)
+    );
+
+    if (!post) {
+        showToast('Post not found.');
+        return;
+    }
+
+    const form = event.target;
+
+    const getValue = name =>
+        form.elements[name].value.trim();
+
+    const previousPost = { ...post };
+
+    Object.assign(post, {
+
+        title: getValue('title'),
+
+        slug: getValue('slug') || slugify(getValue('title')),
+
+        category: getValue('category'),
+
+        author: getValue('author'),
+
+        excerpt: getValue('excerpt'),
+
+        content: form.elements.content.value,
+
+        image: getValue('image') || null,
+
+        tags: getValue('tags')
+            .split(',')
+            .map(tag => tag.trim())
+            .filter(Boolean),
+
+        focusKeyword: getValue('focusKeyword'),
+
+        seoTitle: getValue('seoTitle'),
+
+        metaDescription: getValue('metaDescription'),
+
+        date: getValue('date'),
+
+        published: form.elements.published.checked
+
+    });
+
+    try {
+
+        saveDB();
+
+        showToast('Post updated successfully!');
+
+        activePostEditId = null;
+
+        setAdminTab('posts');
+
+    } catch (error) {
+
+        Object.assign(post, previousPost);
+
+        console.error('Post update error:', error);
+
+        showToast('Could not save post. Browser storage may be full.');
+    }
 }
