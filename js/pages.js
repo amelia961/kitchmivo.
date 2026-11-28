@@ -194,27 +194,46 @@ function renderHomepage() {
             </div>
         </section>
 
-        <section class="py-16 bg-[#3B2923] text-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <span class="text-xs font-semibold tracking-widest text-[#E8D6C0] uppercase">Why Choose Us for Your Beautiful Modern Kitchen?</span>
-                    <h2 class="text-3xl font-bold mt-1 text-white">Why Choose Kitchmivo for Smarter Home &amp; & Kitchen Living?</h2>
+       
+<section class="py-16 bg-[#3B2923] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-xs font-semibold tracking-widest text-[#E8D6C0] uppercase">
+                Why Choose Us for Your Beautiful Modern Kitchen?
+            </span>
+            <h2 class="text-3xl font-bold mt-1 text-white">
+                Why Choose Kitchmivo for Smarter Home &amp; Kitchen Living?
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            ${[
+                {
+                    title: "Carefully Selected Kitchen Essentials",
+                    desc: "We carefully select stylish gadgets and practical essentials to help make everyday kitchen tasks easier."
+                },
+                {
+                    title: "Practical Product Research",
+                    desc: "We research product features, quality and value to help you make informed choices."
+                },
+                {
+                    title: "Simple & Helpful Product Reviews",
+                    desc: "We provide clear and easy-to-understand reviews to help you compare products."
+                },
+                {
+                    title: "Honest Kitchen Gadget Recommendations",
+                    desc: "We highlight the features, benefits and limitations of kitchen gadgets."
+                }
+            ].map(i => `
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <h3 class="text-lg font-bold text-[#E8D6C0] mb-2">${i.title}</h3>
+                    <p class="text-xs text-[#FAF7F2]/80 leading-relaxed">${i.desc}</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    ${[
-                        { num: "01", title: "Carefully Selected Essentials for a Beautiful Modern Kitchen", desc: "We carefully handpick stylish gadgets and practical essentials to help you create a Beautiful Modern Kitchen.." },
-                        { num: "02", title: "Practical Research for a Beautiful Modern Kitchen", desc: "We research product features, quality and value to help you choose the right essentials for a Beautiful Modern Kitchen." },
-                        { num: "03", title: "Simple & Helpful Product Reviews", desc: "We provide clear and easy-to-understand reviews to help you choose the best products for your Beautiful Modern Kitchen." },
-                        { num: "04", title: "Honest Kitchen Gadget Recommendations", desc: "We highlight the features, benefits and limitations of kitchen gadgets to help you choose the right products for your Beautiful Modern Kitchen." }
-                    ].map(i => `
-                        <div class="bg-white/5 p-6 rounded-2xl border border-white/10 relative">
-                            <span class="absolute top-4 right-4 text-3xl font-bold text-[#E8D6C0]/20">${i.num}</span>
-                            <h3 class="text-lg font-bold text-[#E8D6C0] mb-2">${i.title}</h3>
-                            <p class="text-xs text-[#FAF7F2]/80 leading-relaxed">${i.desc}</p>
-                        </div>`).join('')}
-                </div>
-            </div>
-        </section>
+            `).join('')}
+        </div>
+    </div>
+</section>
+
 
         <section class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-[#E8D6C0]/40 rounded-3xl p-8 sm:p-12 border border-[#E8D6C0] text-center relative overflow-hidden">
@@ -259,7 +278,7 @@ function renderCategoryPage(categoryKey) {
                         <div>
                             <div class="relative h-60 overflow-hidden bg-[#FAF7F2]">
                                 <img src="${prod.image}" alt="${esc(prod.name)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-300">
-                                <span class="absolute top-4 left-4 bg-[#B85C38] text-white text-xs px-3 py-1 rounded-lg font-semibold">${prod.bestFor}</span>
+
                             </div>
                             <div class="p-6 space-y-3">
                                 <h2 onclick="router('product', ${prod.id})" class="font-bold text-[#3B2923] text-lg hover:text-[#B85C38] cursor-pointer">${prod.name}</h2>
@@ -356,7 +375,10 @@ function renderProductPage(productId) {
                         <img src="${product.image}" alt="${esc(product.name)}" class="w-full h-[400px] object-cover rounded-2xl mb-6">
                         <h1 class="text-3xl font-bold text-[#3B2923]">${product.name}</h1>
                         <div class="flex items-center space-x-4 mt-3 text-sm">
-                            <span class="flex items-center text-[#3B2923] font-bold"><i class="fas fa-star text-amber-500 mr-1.5 text-base"></i> ${product.rating} / 5 (${product.reviewsCount} Verified Ratings)</span>
+                           <span class="flex items-center text-[#3B2923] font-bold">
+                                          <i class="fas fa-star text-amber-500 mr-1.5 text-base"></i>
+                                          Kitchmivo Editorial Rating: ${product.rating} / 5
+                          </span>
                             <span class="bg-[#E8D6C0]/50 text-[#3B2923] px-3 py-1 rounded-full text-xs font-semibold">Best for: ${product.bestFor}</span>
                         </div>
                         <p class="text-sm text-[#3B2923]/80 mt-4 leading-relaxed">${product.description}</p>
@@ -377,11 +399,23 @@ function renderProductPage(productId) {
                     </div>
                 </div>
                 <div class="lg:col-span-7 w-full space-y-6">
-    <div class="bg-white rounded-3xl p-6 border border-[#E8D6C0] shadow-lg sticky top-28 space-y-6">                        <div class="text-center pb-6 border-b border-[#E8D6C0]/50">
-                            <span class="text-xs text-[#3B2923]/60 uppercase tracking-widest block font-semibold">Verified Retail Price</span>
-                            <span class="text-4xl font-bold text-[#B85C38] mt-1 block">${product.priceRange}</span>
-                            <span class="text-xs text-emerald-600 font-medium mt-1 block"><i class="fas fa-shield-check mr-1"></i> Stock Verified Today</span>
-                        </div>
+   
+<div class="bg-white rounded-3xl p-6 border border-[#E8D6C0] shadow-lg sticky top-28 space-y-6">
+    <div class="text-center pb-6 border-b border-[#E8D6C0]/50">
+        <span class="text-xs text-[#3B2923]/60 uppercase tracking-widest block font-semibold">
+            Listed Price
+        </span>
+
+        <span class="text-4xl font-bold text-[#B85C38] mt-1 block">
+            ${product.priceRange}
+        </span>
+
+        <span class="text-xs text-[#3B2923]/60 font-medium mt-2 block">
+            Check the retailer for the latest price and availability.
+        </span>
+    </div>
+</div>
+
                         <div class="space-y-3 text-xs text-[#3B2923]/80">
                             <div class="flex justify-between py-1 border-b border-[#E8D6C0]/30"><span class="font-semibold">Key Feature:</span><span class="text-right">${product.keyFeature}</span></div>
                             <div class="flex justify-between py-1 border-b border-[#E8D6C0]/30"><span class="font-semibold">Category:</span><span>${getCategoryName(getProductCategory(product))}</span></div>
@@ -432,7 +466,6 @@ function renderBlogPage() {
             </div>
         </div>`;
 }
-
 function renderArticlePage(postId) {
     const post = db.posts.find(p => p.id == postId) || publishedPosts()[0];
     if (!post) return renderBlogPage();
@@ -515,31 +548,87 @@ function renderAboutPage() {
         </div>`;
 }
 
+
 function renderContactPage() {
     const field = "w-full bg-[#FAF7F2] border border-[#E8D6C0] rounded-xl px-4 py-3 text-xs text-[#3B2923] focus:outline-none focus:border-[#B85C38]";
     const label = "block text-xs font-semibold text-[#3B2923] uppercase mb-1";
+
     return `
         <div class="bg-[#E8D6C0]/20 py-12 border-b border-[#E8D6C0]">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
                 <span class="text-xs font-semibold tracking-widest text-[#B85C38] uppercase">Get in Touch</span>
-                <h1 class="text-4xl font-bold text-[#3B2923]">Contact the Kitchmivo Team</h1>
-                <p class="text-sm text-[#3B2923]/80">Have a product suggestion, feedback, or question? Send us a message.</p>
+
+                <h1 class="text-4xl font-bold text-[#3B2923]">We'd Love to Hear From You!</h1>
+
+                <p class="text-sm text-[#3B2923]/80">
+                    Have a question, comment, suggestion, or feedback?
+                    We'd love to hear what you think about Kitchmivo.
+                </p>
             </div>
         </div>
-        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white border border-[#E8D6C0] rounded-2xl p-5">
+                    <h2 class="font-bold text-[#3B2923] text-sm mb-2">Comments & Feedback</h2>
+                    <p class="text-xs text-[#3B2923]/75">Share your thoughts and tell us how we can improve.</p>
+                </div>
+
+                <div class="bg-white border border-[#E8D6C0] rounded-2xl p-5">
+                    <h2 class="font-bold text-[#3B2923] text-sm mb-2">Product Suggestions</h2>
+                    <p class="text-xs text-[#3B2923]/75">Suggest kitchen gadgets or home products you'd like us to cover.</p>
+                </div>
+
+                <div class="bg-white border border-[#E8D6C0] rounded-2xl p-5">
+                    <h2 class="font-bold text-[#3B2923] text-sm mb-2">Questions</h2>
+                    <p class="text-xs text-[#3B2923]/75">Ask us about our articles, guides, or website.</p>
+                </div>
+
+                <div class="bg-white border border-[#E8D6C0] rounded-2xl p-5">
+                    <h2 class="font-bold text-[#3B2923] text-sm mb-2">Report an Issue</h2>
+                    <p class="text-xs text-[#3B2923]/75">Let us know about incorrect information or website problems.</p>
+                </div>
+            </div>
+
             <div class="bg-white rounded-3xl p-8 sm:p-10 border border-[#E8D6C0] shadow-sm">
+                <h2 class="text-2xl font-bold text-[#3B2923] mb-2">Send Us a Message</h2>
+                <p class="text-xs text-[#3B2923]/70 mb-7">
+                    Fill out the form below. We'd appreciate hearing from you!
+                </p>
+
                 <form onsubmit="handleContactSubmit(event)" class="space-y-6">
+
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div><label for="contact-name" class="${label}">Your Name</label><input type="text" id="contact-name" required placeholder="John Doe" class="${field}"></div>
-                        <div><label for="contact-email" class="${label}">Your Email</label><input type="email" id="contact-email" required placeholder="john@example.com" class="${field}"></div>
+                        <div>
+                            <label for="contact-name" class="${label}">Your Name</label>
+                            <input type="text" id="contact-name" required placeholder="Your name" class="${field}">
+                        </div>
+
+                        <div>
+                            <label for="contact-email" class="${label}">Your Email</label>
+                            <input type="email" id="contact-email" required placeholder="you@example.com" class="${field}">
+                        </div>
                     </div>
-                    <div><label for="contact-subject" class="${label}">Subject</label><input type="text" id="contact-subject" required placeholder="Product Review Inquiry / Suggestion" class="${field}"></div>
-                    <div><label for="contact-message" class="${label}">Message</label><textarea id="contact-message" required rows="5" placeholder="How can we help you?" class="${field.replace('px-4 py-3', 'p-4')}"></textarea></div>
-                    <button type="submit" class="w-full bg-[#B85C38] hover:bg-[#9A4C2D] text-white font-semibold py-3.5 rounded-xl transition shadow-md text-sm">Send Message</button>
+
+                    <div>
+                        <label for="contact-subject" class="${label}">Subject</label>
+                        <input type="text" id="contact-subject" required placeholder="Feedback, Product Suggestion, Question..." class="${field}">
+                    </div>
+
+                    <div>
+                        <label for="contact-message" class="${label}">Your Message</label>
+                        <textarea id="contact-message" required rows="5" placeholder="Write your comments, feedback, questions, or suggestions here..." class="${field.replace('px-4 py-3', 'p-4')}"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#B85C38] hover:bg-[#9A4C2D] text-white font-semibold py-3.5 rounded-xl transition shadow-md text-sm">
+                        Send Message
+                    </button>
                 </form>
             </div>
         </div>`;
 }
+
 
 function renderReviewsPage() {
     return `
@@ -601,10 +690,8 @@ Children's Privacy:
 Kitchmivo does not knowingly collect personal information from children.
 
 Updates:
-We may update this Privacy Policy from time to time.
+We may update this Privacy Policy from time to time.`
 
-Contact:
-For questions, contact us at hamamahzia3@gmail.com.`
     },
 
     disclaimer: {
@@ -628,9 +715,7 @@ Kitchmivo may include links to third-party websites, including affiliate links. 
 
 We make reasonable efforts to keep information accurate and updated; however, we do not guarantee that all information is always complete or error-free.
 
-All website content, including text, design, and original materials, belongs to Kitchmivo unless otherwise stated. Unauthorized copying or reproduction is not permitted.
-
-For questions about these Terms & Conditions, contact us at hamamahzia3@gmail.com.`
+All website content, including text, design, and original materials, belongs to Kitchmivo unless otherwise stated. Unauthorized copying or reproduction is not permitted.`
     }
 };
 
@@ -652,12 +737,6 @@ function renderLegalPage(type) {
                 <div class="text-sm leading-relaxed text-[#3B2923]/80 whitespace-pre-line">
                     ${page.body}
                 </div>
-
-                <p class="text-sm leading-relaxed text-[#3B2923]/80">
-                    For any questions regarding our policies, please contact
-                    <a href="mailto:hamamahzia3@gmail.com" class="text-[#B85C38] hover:underline">
-                        hamamahzia3@gmail.com
-                    </a>.
                 </p>
             </div>
         </div>
