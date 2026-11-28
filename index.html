@@ -24,19 +24,16 @@
 <meta name="twitter:description" content="Explore useful kitchen gadgets and smart home essentials with practical reviews and buying guides.">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
 
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Kitchmivo",
-        "url": "https://kitchmivo.hamamahzia2.workers.dev/",
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://kitchmivo.blog/#search={search_term_string}",
-            "query-input": "required name=search_term_string"
-        }
-    }
-    </script>
+   
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Kitchmivo",
+    "url": "https://kitchmivo.hamamahzia2.workers.dev/"
+}
+</script>
+
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -579,17 +576,10 @@
                     </h4>
 
                     <div class="space-y-2 text-xs text-[#FAF7F2]/70">
-
                         <p>
-                            <i class="fas fa-envelope mr-1 text-[#E8D6C0]"></i>
-                            <a href="mailto:hamamahzia3@gmail.com">
-    hamamahzia3@gmail.com
-</a>
-                        </p>
+                            Have questions, comments, feedback, or suggestions? We'd love to hear from you!
 
-                        <p>
-                            <i class="fas fa-map-marker-alt mr-1 text-[#E8D6C0]"></i>
-                            Global Editorial Office
+                            Visit our Contact Us page to share your thoughts and help us improve Kitchmivo.
                         </p>
 
                         <p class="pt-2 text-[11px] text-[#FAF7F2]/60">
@@ -698,5 +688,24 @@
 <script src="js/pages.js"></script>
 <script src="js/admin.js"></script>
 <script src="js/main.js"></script>
+
+<!-- Kitchmivo Thank You Notification -->
+<div id="toast-notification"
+     class="fixed bottom-6 right-6 z-[9999] translate-y-32 opacity-0 transition-all duration-300 bg-white border border-[#E8D6C0] shadow-xl rounded-2xl p-5 max-w-sm w-[calc(100%-2rem)]">
+
+    <div class="flex items-start gap-3">
+        <div class="text-green-600 text-2xl">✓</div>
+
+        <div class="flex-1">
+            <h3 class="font-bold text-[#3B2923]">
+                Thank You for Subscribing!
+            </h3>
+
+            <p id="toast-message"
+               class="text-sm text-[#3B2923]/75 mt-1">
+            </p>
+        </div>
+    </div>
+</div>
 </body>
 </html>
