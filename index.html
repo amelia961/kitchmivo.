@@ -677,16 +677,16 @@
 <script src="js/admin.js"></script>
 <script src="js/main.js"></script>
 
-<!-- Kitchmivo Thank You Notification -->
+<!-- Kitchmivo Notification (title, icon and message are set by showToast) -->
 <div id="toast-notification"
      class="fixed bottom-6 right-6 z-[9999] translate-y-32 opacity-0 transition-all duration-300 bg-white border border-[#E8D6C0] shadow-xl rounded-2xl p-5 max-w-sm w-[calc(100%-2rem)]">
 
     <div class="flex items-start gap-3">
-        <div class="text-green-600 text-2xl">✓</div>
+        <div id="toast-icon" class="text-green-600 text-2xl">✓</div>
 
         <div class="flex-1">
-            <h3 class="font-bold text-[#3B2923]">
-                Thank You for Subscribing!
+            <h3 id="toast-title" class="font-bold text-[#3B2923]">
+                Success
             </h3>
 
             <p id="toast-message"
