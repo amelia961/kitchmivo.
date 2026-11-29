@@ -209,13 +209,28 @@ img {
         transform: none;
     }
 }
-/* Fix category text color on mobile */
+/* Kitchmivo category cards - keep text visible on small screens */
 @media (max-width: 768px) {
-    .category,
-    .category a,
-    .category-card,
-    .category-card a,
-    .categories a {
+    section h3 {
         color: #3B2923 !important;
+    }
+
+    section p {
+        color: rgba(19, 12, 10, 0.884) !important;
+    }
+}
+/* =========================================================
+   KITCHMIVO MOBILE MENU TEXT COLOR FIX
+   ========================================================= */
+
+@media (max-width: 768px) {
+    #mobile-menu a,
+    #mobile-menu button,
+    #mobile-menu span {
+        color: #3B2923 !important;
+    }
+
+    #mobile-menu i {
+        color: #B85C38 !important;
     }
 }
