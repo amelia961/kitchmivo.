@@ -488,7 +488,28 @@ function assignImageToPost(imageId, selectId) {
 }
 
 
-// Delete uploaded image
+// Find where an image is still in use (products, posts/guides, inline article images)
+function getMediaUsage(url) {
+
+    const usage = { products: 0, posts: 0 };
+
+    if (typeof url !== 'string' || !url.trim()) return usage;
+
+    usage.products = (db.products || []).filter(
+        p => p.image === url
+    ).length;
+
+    usage.posts = (db.posts || []).filter(
+        p => p.image === url ||
+            (typeof p.content === 'string' && p.content.includes(url))
+    ).length;
+
+    return usage;
+}
+
+
+// Delete image from the Media Library ONLY.
+// Products, blog posts and guides keep their own copy of the image reference.
 function deleteMediaImage(imageId) {
 
     const image = db.media.find(
@@ -497,30 +518,31 @@ function deleteMediaImage(imageId) {
 
     if (!image) return;
 
-    if (!confirm(
-        'Delete this image? It will also be removed from products and posts using it.'
-    )) return;
+    const usage = getMediaUsage(image.url);
+
+    let message = 'Remove this image from the Media Library?';
+
+    if (usage.products || usage.posts) {
+
+        const parts = [];
+
+        if (usage.products) {
+            parts.push(`${usage.products} product${usage.products > 1 ? 's' : ''}`);
+        }
+
+        if (usage.posts) {
+            parts.push(`${usage.posts} post${usage.posts > 1 ? 's' : ''}/guide${usage.posts > 1 ? 's' : ''}`);
+        }
+
+        message += `\n\nThis image is still used by ${parts.join(' and ')}. ` +
+            'Those pages will keep their image. Only the Media Library entry is removed.';
+    }
+
+    if (!confirm(message)) return;
 
     const previousMedia = [...db.media];
 
-    const previousProducts = db.products.map(p => p.image);
-
-    const previousPosts = db.posts.map(p => p.image);
-
-    db.products.forEach(p => {
-
-        if (p.image === image.url) {
-            p.image = null;
-        }
-    });
-
-    db.posts.forEach(p => {
-
-        if (p.image === image.url) {
-            p.image = null;
-        }
-    });
-
+    // Only the library entry is removed. db.products and db.posts are not touched.
     db.media = db.media.filter(
         m => String(m.id) !== String(imageId)
     );
@@ -529,21 +551,17 @@ function deleteMediaImage(imageId) {
 
         saveDB();
 
-        showToast('Image deleted successfully!');
+        showToast(
+            usage.products || usage.posts
+                ? 'Removed from Media Library. Pages using it keep their image.'
+                : 'Image removed from Media Library.'
+        );
 
         setAdminTab('media');
 
     } catch (error) {
 
         db.media = previousMedia;
-
-        db.products.forEach((p, i) => {
-            p.image = previousProducts[i];
-        });
-
-        db.posts.forEach((p, i) => {
-            p.image = previousPosts[i];
-        });
 
         showToast('Could not delete image. Storage error.');
     }
