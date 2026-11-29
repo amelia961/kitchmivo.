@@ -209,3 +209,13 @@ img {
         transform: none;
     }
 }
+/* Fix category text color on mobile */
+@media (max-width: 768px) {
+    .category,
+    .category a,
+    .category-card,
+    .category-card a,
+    .categories a {
+        color: #3B2923 !important;
+    }
+}
