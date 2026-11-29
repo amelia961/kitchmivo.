@@ -811,10 +811,10 @@ function toggleWishlist(productId) {
         db.wishlist = db.wishlist.filter(
             savedId => Number(savedId) !== id
         );
-        showToast("Removed from wishlist.");
+        showToast("Removed from wishlist!", "success", "Wishlist");
     } else {
         db.wishlist.push(id);
-        showToast("Added to wishlist.");
+        showToast("Added to wishlist!", "success", "Wishlist");
     }
 
     saveDB();
