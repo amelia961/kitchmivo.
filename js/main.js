@@ -183,7 +183,7 @@ function handleCommentSubmit(e, postId) {
     });
     if (post) post.commentsCount = (post.commentsCount || 0) + 1;
     saveDB();
-    showToast('Comment submitted successfully!');
+    showToast('Comment submitted successfully!', 'success', 'Comment Posted');
     router('article', postId);
 }
 
@@ -198,7 +198,7 @@ function handleContactSubmit(e) {
         date: new Date().toLocaleDateString('en-US', { month: 'long', day: '2-digit', year: 'numeric' })
     });
     saveDB();
-    showToast('Message sent to Kitchmivo team successfully!');
+    showToast('Message sent to Kitchmivo team successfully!', 'success', 'Message Sent');
     router('home');
 }
 
@@ -209,7 +209,7 @@ function handleNewsletter(e) {
 
     if (!email || !email.value.trim()) return;
 
-    showToast('Thank you for subscribing to the Kitchmivo Weekly Digest!');
+    showToast('Thank you for subscribing!', 'success', 'Subscribed!');
 
     e.target.reset();
 }
@@ -224,16 +224,49 @@ function filterCategoryBySort(value) {
     renderView();
 }
 
+/* Copy text to clipboard (modern API first, legacy fallback for http / older browsers) */
+function copyTextToClipboard(text) {
+    const legacyCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy());
+    }
+    return Promise.resolve(legacyCopy());
+}
+
 function sharePost() {
     const url = location.href;
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => showToast('Article link copied to clipboard!'), () => showToast('Copy failed. Please copy the URL manually.'));
-    else showToast('Copy the page URL from your address bar.');
+    copyTextToClipboard(url).then(ok => {
+        if (ok) showToast('Link copied successfully!', 'success', 'Share');
+        else showToast('Copy failed. Please copy the URL from your address bar.', 'error');
+    });
 }
 
 let toastTimer;
-function showToast(msg) {
+
+/* Single notification system.
+   showToast(message, type, title)
+   - message: text shown in the popup
+   - type:    'success' | 'error' | 'info' (optional; guessed from the message if omitted,
+              so existing calls such as showToast('Could not save image.') still look right)
+   - title:   optional heading (defaults to Success / Something went wrong / Please wait) */
+function showToast(msg, type, title) {
     const toast = document.getElementById('toast-notification');
     const message = document.getElementById('toast-message');
+    const heading = document.getElementById('toast-title');
+    const icon = document.getElementById('toast-icon');
 
     // Prevent errors if toast elements are missing
     if (!toast || !message) {
@@ -241,7 +274,25 @@ function showToast(msg) {
         return;
     }
 
+    msg = String(msg == null ? '' : msg);
+
+    if (type !== 'success' && type !== 'error' && type !== 'info') {
+        if (/\.\.\.$/.test(msg)) type = 'info';
+        else if (/could not|couldn't|failed|error|invalid|required|not found|storage|too large|please |must /i.test(msg)) type = 'error';
+        else type = 'success';
+    }
+
+    const defaultTitles = { success: 'Success', error: 'Something went wrong', info: 'Please wait' };
+    const icons = { success: '\u2713', error: '!', info: '\u2026' };
+
     message.textContent = msg;
+    if (heading) heading.textContent = title || defaultTitles[type];
+
+    if (icon) {
+        icon.textContent = icons[type];
+        icon.classList.remove('text-green-600', 'text-rose-600', 'text-[#B85C38]');
+        icon.classList.add(type === 'error' ? 'text-rose-600' : type === 'info' ? 'text-[#B85C38]' : 'text-green-600');
+    }
 
     toast.classList.remove('translate-y-32', 'opacity-0');
 
