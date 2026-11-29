@@ -88,7 +88,7 @@ function renderHomepage() {
                   <div class="lg:col-span-5 w-full">
     <div class="relative w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-[#E8D6C0]">
         <img
-            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1600&q=80"
+            src="https://images.unsplash.com/photo-1778731660397-6a66493be391?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
             alt="Modern kitchen setup with smart gadgets"
             class="w-full h-[400px] object-cover hover:scale-105 transition duration-500"
         >
